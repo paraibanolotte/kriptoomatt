@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Errijota Comércio e Representações LTDA — 46 anos de tradição e excelência em Salvador, Bahia. CNPJ: 14.824.643/0001-64">
+  <meta name="keywords" content="Errijota, comércio, representações, Salvador, Bahia">
+  <title>Errijota | Comércio e Representações</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --primary:      #1b3a6b;
+      --primary-dark: #0f1f3d;
+      --accent:       #c8991a;
+      --accent-light: #f0c040;
+      --light-bg:     #f5f7fb;
+      --text-muted:   #6b7a8d;
+      --radius:       16px;
+    }
+
+    /* ── BASE ────────────────────────────────────────────── */
+    * { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+
+    /* ── NAVBAR ──────────────────────────────────────────── */
+    #navbar {
+      background: rgba(15, 31, 61, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      transition: padding .3s, box-shadow .3s;
+      z-index: 1050;
+    }
+    #navbar.scrolled {
+      padding: .55rem 0;
+      box-shadow: 0 2px 24px rgba(0,0,0,.25);
+    }
+    .navbar-brand-logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff !important;
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+    .navbar-brand-logo span { color: var(--accent-light); }
+    .nav-link {
+      color: rgba(255,255,255,.8) !important;
+      font-weight: 500;
+      padding: .35rem 1rem !important;
+      transition: color .25s;
+      font-size: .95rem;
+    }
+    .nav-link:hover { color: var(--accent-light) !important; }
+    .navbar-toggler { border-color: rgba(255,255,255,.3); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #inicio {
+      min-height: 100vh;
+      background: linear-gradient(140deg, #050d1e 0%, #0f1f3d 40%, #1b3a6b 75%, #2a5298 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 0 5rem;
+    }
+    #inicio::before {
+      content: '';
+      position: absolute; top: -180px; right: -120px;
+      width: 650px; height: 650px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,153,26,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #inicio::after {
+      content: '';
+      position: absolute; bottom: -200px; left: -80px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(200,153,26,.15);
+      color: var(--accent-light);
+      border: 1px solid rgba(200,153,26,.4);
+      border-radius: 50px;
+      padding: .3rem 1rem;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title span { color: var(--accent-light); }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.68);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.85;
+      margin-bottom: .6rem;
+    }
+    .hero-since {
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 2.4rem;
+    }
+    .hero-since strong { color: var(--accent-light); font-weight: 700; }
+    .btn-gold {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .8rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .btn-gold:hover {
+      background: var(--accent-light);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(200,153,26,.45);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.4);
+      padding: .78rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+    .hero-floating-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-floating-card .stat-n {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+    .hero-floating-card .stat-l {
+      font-size: .78rem;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+    .hero-floating-card hr { border-color: rgba(255,255,255,.12); margin: 1.2rem 0; }
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(26,138,82,.25);
+      color: #4ade80;
+      border: 1px solid rgba(74,222,128,.3);
+      border-radius: 50px;
+      padding: .25rem .85rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    /* ── STATS STRIP ─────────────────────────────────────── */
+    #stats-strip {
+      background: var(--primary);
+      border-top: 3px solid var(--accent);
+      padding: 2.5rem 0;
+    }
+    .stat-box { text-align: center; padding: .5rem; }
+    .stat-box .n {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+    .stat-box .l {
+      font-size: .78rem;
+      color: rgba(255,255,255,.65);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-top: .3rem;
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,.15);
+      height: 60px;
+      align-self: center;
+    }
+
+    /* ── SOBRE ───────────────────────────────────────────── */
+    #sobre { padding: 6.5rem 0; }
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .6rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px; height: 2px;
+      background: var(--accent);
+      display: block;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+      margin-bottom: 1.4rem;
+    }
+    .section-title span { color: var(--primary); }
+    .about-body {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.95;
+    }
+    .value-card {
+      background: var(--light-bg);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      border-left: 4px solid var(--accent);
+      transition: transform .3s, box-shadow .3s;
+      height: 100%;
+    }
+    .value-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.08);
+    }
+    .value-icon {
+      width: 48px; height: 48px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-light);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .value-card h5 {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin-bottom: .5rem;
+    }
+    .value-card p {
+      color: var(--text-muted);
+      font-size: .88rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── FEATURES ────────────────────────────────────────── */
+    #diferenciais {
+      background: linear-gradient(140deg, #0f1f3d, #1b3a6b 60%, #2a5298);
+      padding: 6.5rem 0;
+    }
+    #diferenciais .section-label { color: var(--accent-light); }
+    #diferenciais .section-label::before { background: var(--accent-light); }
+    #diferenciais .section-title { color: #fff; }
+    #diferenciais .section-title span { color: var(--accent-light); }
+    .feat-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: all .3s;
+      height: 100%;
+    }
+    .feat-card:hover {
+      background: rgba(255,255,255,.11);
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    .feat-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      color: #fff;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 6px 20px rgba(200,153,26,.3);
+    }
+    .feat-card h5 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .75rem;
+    }
+    .feat-card p {
+      color: rgba(255,255,255,.62);
+      font-size: .88rem;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* ── INFORMAÇÕES ─────────────────────────────────────── */
+    #informacoes { background: var(--light-bg); padding: 6.5rem 0; }
+    .info-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,.07);
+    }
+    .info-card-title {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      padding: .9rem 0;
+      border-bottom: 1px solid #eef0f5;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+    .info-ico {
+      width: 38px; height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent-light);
+      font-size: .85rem;
+      flex-shrink: 0;
+      margin-right: 1rem;
+      margin-top: .1rem;
+    }
+    .info-lbl {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--text-muted);
+      margin-bottom: .18rem;
+    }
+    .info-val {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .badge-ativa {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: #e6faf1; color: #1a8a52;
+      padding: .2rem .75rem; border-radius: 20px;
+      font-size: .8rem; font-weight: 700;
+    }
+    .badge-simples {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: #e8f0fe; color: #1a5fc8;
+      padding: .2rem .75rem; border-radius: 20px;
+      font-size: .8rem; font-weight: 700;
+    }
+    .badge-me {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: #fef4e8; color: #b05c00;
+      padding: .2rem .75rem; border-radius: 20px;
+      font-size: .8rem; font-weight: 700;
+    }
+    .cnpj-display {
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--light-bg);
+      border: 1px solid #dde2ea;
+      border-radius: 8px;
+      padding: .15rem .65rem;
+      display: inline-block;
+    }
+
+    /* ── LOCALIZAÇÃO ─────────────────────────────────────── */
+    #localizacao { padding: 6.5rem 0; }
+    .contact-card {
+      background: linear-gradient(135deg, var(--primary), #2a5298);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      height: 100%;
+    }
+    .contact-card .section-title { color: #fff; }
+    .contact-card .section-title span { color: var(--accent-light); }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-ico {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,.13);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--accent-light);
+      flex-shrink: 0;
+      margin-right: 1rem;
+    }
+    .contact-item-lbl {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,.55);
+      font-weight: 600;
+      margin-bottom: .18rem;
+    }
+    .contact-item-val {
+      font-size: .95rem;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.5;
+    }
+    .map-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 440px;
+      box-shadow: 0 12px 44px rgba(0,0,0,.14);
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer { background: #050d1e; padding: 4rem 0 1.5rem; }
+    .footer-logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent-light); }
+    .footer-tagline {
+      color: rgba(255,255,255,.45);
+      font-size: .85rem;
+      line-height: 1.7;
+      margin-top: .6rem;
+      max-width: 280px;
+    }
+    .footer-heading {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-light);
+      margin-bottom: 1.2rem;
+    }
+    .footer-link {
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .65rem;
+      transition: color .25s;
+    }
+    .footer-link i { font-size: .75rem; color: var(--accent); flex-shrink: 0; }
+    .footer-link:hover { color: var(--accent-light); }
+    .footer-social a {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.65);
+      font-size: .95rem;
+      text-decoration: none;
+      transition: all .3s;
+      margin-right: .4rem;
+    }
+    .footer-social a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .footer-divider { border-color: rgba(255,255,255,.08); margin: 2.5rem 0 1.5rem; }
+    .footer-copy {
+      color: rgba(255,255,255,.35);
+      font-size: .78rem;
+      text-align: center;
+    }
+    .footer-copy a { color: rgba(255,255,255,.5); text-decoration: none; }
+    .footer-copy a:hover { color: var(--accent-light); }
+
+    /* ── SCROLL TOP ──────────────────────────────────────── */
+    #scrollTop {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 48px; height: 48px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: none;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 9999;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(200,153,26,.4);
+      transition: all .3s;
+    }
+    #scrollTop:hover { background: var(--accent-light); color: #fff; transform: translateY(-3px); }
+    #scrollTop.show { display: flex; }
+
+    @media (max-width: 767px) {
+      .hero-floating-card { display: none; }
+      .map-wrapper { min-height: 280px; }
+      .info-card { padding: 1.5rem; }
+      .contact-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════ NAVBAR -->
+<nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand-logo" href="#inicio">ERRIJ<span>O</span>TA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1 mt-2 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#diferenciais">Diferenciais</a></li>
+        <li class="nav-item"><a class="nav-link" href="#informacoes">Informações</a></li>
+        <li class="nav-item"><a class="nav-link" href="#localizacao">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════ HERO -->
+<section id="inicio">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7">
+        <div class="hero-eyebrow">
+          <i class="fa-solid fa-building-columns fa-xs"></i>
+          Fundada em 1980 &mdash; Salvador, Bahia
+        </div>
+        <h1 class="hero-title">
+          Tradição &amp; <span>Confiança</span><br>no Comércio
+        </h1>
+        <p class="hero-subtitle">
+          Há mais de <strong style="color:#fff;font-weight:600;">46 anos</strong> a Errijota atua com
+          seriedade no segmento de comércio e representações, construindo
+          relações sólidas e duradouras com parceiros e clientes em toda a região.
+        </p>
+        <p class="hero-since">
+          Desde <strong>13 de fevereiro de 1980</strong> — mais de <strong>4 décadas</strong> de história.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#sobre" class="btn-gold">
+            <i class="fa-solid fa-circle-info"></i> Conheça a Empresa
+          </a>
+          <a href="#localizacao" class="btn-ghost">
+            <i class="fa-solid fa-location-dot"></i> Fale Conosco
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-flex justify-content-center">
+        <div class="hero-floating-card w-100" style="max-width:360px;">
+          <div class="row g-3 mb-3">
+            <div class="col-6 text-center">
+              <div class="stat-n">46+</div>
+              <div class="stat-l">Anos de mercado</div>
+            </div>
+            <div class="col-6 text-center">
+              <div class="stat-n">1980</div>
+              <div class="stat-l">Ano de fundação</div>
+            </div>
+          </div>
+          <hr>
+          <div class="mb-3">
+            <div class="stat-l mb-1">Situação Cadastral</div>
+            <span class="pill-status">
+              <i class="fa-solid fa-circle" style="font-size:.5rem;"></i> ATIVA — Simples Nacional
+            </span>
+          </div>
+          <div>
+            <div class="stat-l mb-1">CNPJ</div>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--accent-light);letter-spacing:1px;">
+              14.824.643/0001-64
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ STATS STRIP -->
+<div id="stats-strip">
+  <div class="container">
+    <div class="row align-items-center justify-content-center g-3">
+      <div class="col-6 col-sm-3">
+        <div class="stat-box"><div class="n">46</div><div class="l">Anos de Atuação</div></div>
+      </div>
+      <div class="col-auto d-none d-sm-block"><div class="stat-divider"></div></div>
+      <div class="col-6 col-sm-3">
+        <div class="stat-box"><div class="n">1980</div><div class="l">Ano de Fundação</div></div>
+      </div>
+      <div class="col-auto d-none d-sm-block"><div class="stat-divider"></div></div>
+      <div class="col-6 col-sm-3">
+        <div class="stat-box"><div class="n">SSA</div><div class="l">Salvador — BA</div></div>
+      </div>
+      <div class="col-auto d-none d-sm-block"><div class="stat-divider"></div></div>
+      <div class="col-6 col-sm-3">
+        <div class="stat-box"><div class="n">ME</div><div class="l">Micro Empresa</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════ SOBRE NÓS -->
+<section id="sobre">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <div class="section-label">Sobre Nós</div>
+        <h2 class="section-title">Uma empresa com <span>história</span> e propósito</h2>
+        <p class="about-body">
+          A <strong>Errijota Comércio e Representações LTDA</strong> é uma empresa baiana fundada em
+          <strong>13 de fevereiro de 1980</strong>, com sede no bairro do Candeal, em Salvador.
+          Ao longo de mais de quatro décadas, construiu uma trajetória marcada pela seriedade,
+          transparência e comprometimento com seus parceiros comerciais.
+        </p>
+        <p class="about-body mt-3">
+          Registrada sob o CNPJ <strong>14.824.643/0001-64</strong>, opera como Sociedade Empresária
+          Limitada, participante do <strong>Simples Nacional</strong> desde janeiro de 2018, o que
+          demonstra seu comprometimento com a regularidade fiscal e a boa gestão.
+        </p>
+        <p class="about-body mt-3">
+          Nossa missão é entregar soluções de comércio e representação com qualidade,
+          agilidade e ética — valores que guiam cada relação que estabelecemos.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="value-card">
+              <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+              <h5>Comprometimento</h5>
+              <p>Honramos cada acordo e parceria com responsabilidade e dedicação total.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-card">
+              <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h5>Confiabilidade</h5>
+              <p>Décadas de relações sólidas sustentadas pela transparência.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-card">
+              <div class="value-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <h5>Experiência</h5>
+              <p>Mais de 46 anos de mercado e conhecimento acumulado no setor.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="value-card">
+              <div class="value-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <h5>Raiz Baiana</h5>
+              <p>Empresa soteropolitana, orgulhosamente sediada em Salvador, BA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label justify-content-center">Nossos Diferenciais</div>
+      <h2 class="section-title">Por que escolher a <span>Errijota?</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-award"></i></div>
+          <h5>Tradição de Mercado</h5>
+          <p>Mais de 46 anos de operação ininterrupta garantem uma experiência que poucos parceiros podem oferecer.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h5>Regularidade Fiscal</h5>
+          <p>Situação cadastral ativa e adesão ao Simples Nacional asseguram total regularidade tributária.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h5>Rede de Parceiros</h5>
+          <p>Décadas construindo relacionamentos comerciais confiáveis em toda a região nordeste do Brasil.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h5>Ética Empresarial</h5>
+          <p>Operamos com responsabilidade jurídica como Sociedade Empresária Limitada, gerando segurança.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+          <h5>Atendimento Personalizado</h5>
+          <p>Empresa de porte enxuto que prioriza o contato direto e a atenção individual a cada cliente.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-location-pin"></i></div>
+          <h5>Localização Estratégica</h5>
+          <p>Sediada no Candeal, Salvador, com fácil acesso às principais vias comerciais da capital baiana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ INFORMAÇÕES INSTITUCIONAIS -->
+<section id="informacoes">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 text-center">
+        <div class="section-label justify-content-center">Dados Oficiais</div>
+        <h2 class="section-title">Informações <span>Institucionais</span></h2>
+        <p style="color:var(--text-muted);font-size:.95rem;">
+          Dados registrados na Receita Federal do Brasil conforme cadastro da empresa.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- IDENTIFICAÇÃO -->
+      <div class="col-lg-6">
+        <div class="info-card">
+          <div class="info-card-title">
+            <i class="fa-solid fa-id-card" style="color:var(--accent);"></i> Identificação
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-barcode"></i></div>
+            <div>
+              <div class="info-lbl">CNPJ</div>
+              <span class="cnpj-display">14.824.643/0001-64</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-building"></i></div>
+            <div>
+              <div class="info-lbl">Razão Social</div>
+              <div class="info-val">Errijota Comércio e Representações LTDA</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-regular fa-star"></i></div>
+            <div>
+              <div class="info-lbl">Nome Fantasia</div>
+              <div class="info-val">Errijota</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-calendar-days"></i></div>
+            <div>
+              <div class="info-lbl">Data de Abertura</div>
+              <div class="info-val">13 de fevereiro de 1980</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="info-lbl">Situação Cadastral</div>
+              <span class="badge-ativa">
+                <i class="fa-solid fa-circle" style="font-size:.5rem;"></i> ATIVA
+              </span>
+              <div style="font-size:.75rem;color:var(--text-muted);margin-top:.25rem;">Desde 24/09/2005</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-diagram-project"></i></div>
+            <div>
+              <div class="info-lbl">Tipo de Unidade</div>
+              <div class="info-val">Matriz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGIME E PORTE -->
+      <div class="col-lg-6">
+        <div class="info-card">
+          <div class="info-card-title">
+            <i class="fa-solid fa-gavel" style="color:var(--accent);"></i> Regime &amp; Porte
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div>
+              <div class="info-lbl">Natureza Jurídica</div>
+              <div class="info-val">Sociedade Empresária Limitada</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-store"></i></div>
+            <div>
+              <div class="info-lbl">Porte da Empresa</div>
+              <span class="badge-me">
+                <i class="fa-solid fa-seedling fa-sm"></i> Micro Empresa
+              </span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <div class="info-lbl">Regime Tributário</div>
+              <span class="badge-simples">
+                <i class="fa-solid fa-leaf fa-sm"></i> Simples Nacional
+              </span>
+              <div style="font-size:.75rem;color:var(--text-muted);margin-top:.25rem;">Opção desde 01/01/2018</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-ban"></i></div>
+            <div>
+              <div class="info-lbl">Opção pelo MEI</div>
+              <div class="info-val">Não enquadrado</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-coins"></i></div>
+            <div>
+              <div class="info-lbl">Capital Social</div>
+              <div class="info-val">R$ 10.000,00</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-ico"><i class="fa-solid fa-calendar-check"></i></div>
+            <div>
+              <div class="info-lbl">Data da Situação Cadastral</div>
+              <div class="info-val">24 de setembro de 2005</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ LOCALIZAÇÃO & CONTATO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label justify-content-center">Localização &amp; Contato</div>
+      <h2 class="section-title">Onde nos <span>Encontrar</span></h2>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+
+      <div class="col-lg-5">
+        <div class="contact-card">
+          <div class="section-label" style="color:var(--accent-light);margin-bottom:1rem;">
+            Endereço e Contato
+          </div>
+          <h3 class="section-title" style="font-size:1.7rem;margin-bottom:2rem;">
+            Estamos em <span>Salvador</span>
+          </h3>
+
+          <div class="contact-item">
+            <div class="contact-ico"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-item-lbl">Endereço</div>
+              <div class="contact-item-val">
+                Alameda Monte Carmelo, 306 — Térreo<br>
+                Candeal, Salvador — Bahia
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-ico"><i class="fa-solid fa-envelope-circle-check"></i></div>
+            <div>
+              <div class="contact-item-lbl">CEP</div>
+              <div class="contact-item-val">40296-390</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-ico"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-item-lbl">Telefone</div>
+              <div class="contact-item-val">(71) 327****-****</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-ico"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-lbl">E-mail</div>
+              <div class="contact-item-val">er****@****.com</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-ico"><i class="fa-solid fa-city"></i></div>
+            <div>
+              <div class="contact-item-lbl">Município / Estado</div>
+              <div class="contact-item-val">Salvador / Bahia — Brasil</div>
+            </div>
+          </div>
+
+          <hr style="border-color:rgba(255,255,255,.15);margin:1.5rem 0;">
+
+          <div style="font-size:.78rem;color:rgba(255,255,255,.42);line-height:1.8;">
+            <strong style="color:rgba(255,255,255,.6);">Para correspondência:</strong><br>
+            Errijota Comércio e Representações LTDA<br>
+            Alameda Monte Carmelo, 306 — Térreo<br>
+            Candeal · Salvador BA · 40296-390
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="map-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=Alameda+Monte+Carmelo+306+Candeal+Salvador+Bahia+Brasil&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Errijota — Alameda Monte Carmelo 306, Candeal, Salvador">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+
+      <div class="col-lg-4">
+        <a class="footer-logo" href="#inicio">ERRIJ<span>O</span>TA</a>
+        <p class="footer-tagline">
+          Errijota Comércio e Representações LTDA<br>
+          CNPJ: 14.824.643/0001-64<br>
+          Salvador, Bahia — Fundada em 1980.
+        </p>
+        <div class="footer-social mt-3">
+          <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Navegação</div>
+        <a class="footer-link" href="#sobre"><i class="fa-solid fa-chevron-right"></i>Sobre Nós</a>
+        <a class="footer-link" href="#diferenciais"><i class="fa-solid fa-chevron-right"></i>Diferenciais</a>
+        <a class="footer-link" href="#informacoes"><i class="fa-solid fa-chevron-right"></i>Informações</a>
+        <a class="footer-link" href="#localizacao"><i class="fa-solid fa-chevron-right"></i>Contato</a>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="footer-heading">Dados Legais</div>
+        <div class="footer-link"><i class="fa-solid fa-hashtag"></i>CNPJ: 14.824.643/0001-64</div>
+        <div class="footer-link"><i class="fa-solid fa-circle-check"></i>Situação: Ativa</div>
+        <div class="footer-link"><i class="fa-solid fa-leaf"></i>Simples Nacional</div>
+        <div class="footer-link"><i class="fa-solid fa-seedling"></i>Micro Empresa</div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="footer-heading">Localização</div>
+        <div class="footer-link">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Alameda Monte Carmelo, 306<br>Candeal · Salvador — BA</span>
+        </div>
+        <div class="footer-link mt-1">
+          <i class="fa-solid fa-envelope"></i>er****@****.com
+        </div>
+        <div class="footer-link">
+          <i class="fa-solid fa-phone"></i>(71) 327****-****
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+    <p class="footer-copy">
+      &copy; 2024 <a href="#inicio">Errijota Comércio e Representações LTDA</a> — Todos os direitos reservados.
+      Fundada em 1980 &middot; Salvador, Bahia &middot; CNPJ 14.824.643/0001-64
+    </p>
+  </div>
+</footer>
+
+
+<!-- SCROLL TOP -->
+<a href="#inicio" id="scrollTop" title="Voltar ao topo">
+  <i class="fa-solid fa-chevron-up"></i>
+</a>
+
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const navbar = document.getElementById('navbar');
+  const scrollTopBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+      if (collapse) collapse.hide();
+    });
+  });
+</script>
+
+</body>
+</html>
